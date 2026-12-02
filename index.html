@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ComerBem — Marmitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#aa1313;--green:#1f4e0c;--cream:#faf7ea;--yellow:#ffee7a;--card:#fff;--text:#1f4e0c;--line:#e6dfc8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{color-scheme:dark;--cream:#1a1712;--card:#26221b;--text:#d7efc8;--red:#e05252;--green:#8fd16b;--line:#3a352a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+h1,h2,h3{color:var(--red);line-height:1.15}
+section{padding:72px 6vw}
+.wrap{max-width:1080px;margin:auto}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:12px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--cream);font-size:.9rem;margin-right:10px;vertical-align:middle}
+.sub{margin-bottom:32px;max-width:640px}
+header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 6vw;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;color:var(--red);text-decoration:none;font-size:1.2rem}
+.logo span{color:var(--green);font-weight:400}
+.hd{display:flex;align-items:center;gap:6px}
+nav a{color:var(--text);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:600}
+nav a:hover{color:var(--red)}
+.tema{display:grid;place-items:center;width:40px;height:40px;margin-left:14px;border-radius:50%;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+.tema:hover{background:var(--red);color:var(--cream)}
+.tema svg{width:20px;height:20px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:600 1rem Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:80vh}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800}
+.hero h1 span{color:var(--green);font-weight:400;display:block}
+.tag{letter-spacing:.5em;font-weight:800;font-size:.85rem;margin:6px 0 20px}
+.hero-art{background:var(--red);border-radius:28px;padding:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.hero-art b{background:var(--cream);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;color:var(--red)}
+.hero-art svg{width:46%;height:46%}svg.lucide{stroke-width:2}footer p svg{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card .ic{color:var(--red);margin-bottom:6px}.card .ic svg{width:34px;height:34px}
+.red-box{background:var(--red);color:#fff;border-radius:24px;padding:36px}
+.red-box h3,.red-box h2{color:var(--yellow)}
+.red-box li{margin:8px 0 8px 20px}
+/* montador */
+.builder{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.cat{margin-bottom:20px}
+.cat h3{font-size:1rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;gap:10px}
+.item small{opacity:.75;display:block}
+.step{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.step button{width:32px;height:32px;border-radius:50%;border:2px solid var(--green);background:transparent;color:var(--green);font-size:1.1rem;cursor:pointer;font-weight:700}
+.step button:hover{background:var(--green);color:var(--cream)}
+.step output{min-width:48px;text-align:center;font-weight:600}
+.summary{position:sticky;top:80px;background:var(--red);color:#fff;border-radius:24px;padding:24px}
+.summary h3{color:var(--yellow);margin-bottom:10px}
+.summary select{width:100%;padding:8px;border-radius:10px;border:0;font:inherit;margin-bottom:12px}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:14px}
+.macros div{background:rgba(255,255,255,.15);border-radius:12px;padding:8px 4px;font-size:.8rem}
+.macros b{display:block;font-size:1.1rem}
+.total{font-size:1.8rem;font-weight:800;margin-bottom:12px}
+.summary .btn{background:var(--yellow);color:var(--red);width:100%}
+#pedido{margin-top:16px;font-size:.9rem}
+#pedido li{margin-left:18px;margin-bottom:4px}
+.note{font-size:.8rem;opacity:.75;margin-top:12px}
+.prato{margin-bottom:14px;text-align:center}
+#prato{width:220px;height:220px;max-width:100%}
+#legenda{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.78rem;text-align:left;margin-top:10px}
+#legenda li{display:flex;align-items:center;gap:6px}
+#legenda i{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+/* marmitas fixas */
+.fixa .prop{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0}
+.fixa .prop i{display:block;height:100%}
+.fixa .leg{list-style:none;padding:0;font-size:.85rem;margin-bottom:16px}
+.fixa .leg li{display:flex;align-items:center;gap:6px}
+.fixa .leg i{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.fixa .btn{width:100%}
+/* planos */
+.plan{text-align:center}
+.plan .price{font-size:1.4rem;font-weight:800;color:var(--red)}.plist{margin:10px 0;display:grid;gap:4px}
+.plan.best{border:3px solid var(--red)}
+footer{background:var(--red);color:#fff;padding:40px 6vw calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+footer a{color:var(--yellow)}
+@media(max-width:800px){.hero,.builder{grid-template-columns:1fr}.summary{position:static}nav{display:none}.tema{margin-left:0}section{padding:52px 5vw}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">Comer <span>Bem</span></a>
+  <div class="hd">
+    <nav><a href="#desafio">Desafio</a><a href="#fixas">Marmitas fixas</a><a href="#montar">Monte a sua</a><a href="#diferenciais">Diferenciais</a><a href="#planos">Planos</a><a href="#contato">Contato</a></nav>
+    <button type="button" class="tema" id="tema" title="Alternar modo claro/escuro"></button>
+  </div>
+</header>
+
+<section id="inicio"><div class="wrap hero">
+  <div>
+    <h1>Comer<span>Bem</span></h1>
+    <p class="tag">MARMITARIA</p>
+    <p class="sub">Comida fresca, feita na hora e 100% personalizável. Monte sua quentinha, bata sua meta do dia e receba no horário do almoço.</p>
+    <a class="btn" href="#montar">Montar minha marmita</a>
+    <a class="btn alt" href="#planos">Ver planos</a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><b><i data-lucide="salad"></i></b><b><i data-lucide="drumstick"></i></b><b><i data-lucide="wheat"></i></b><b><i data-lucide="carrot"></i></b><b><i data-lucide="fish"></i></b><b><i data-lucide="grape"></i></b></div>
+</div></section>
+
+<section id="desafio"><div class="wrap">
+  <h2><span class="num">1</span>O desafio de comer bem na rotina corrida.</h2>
+  <p class="sub">Entre o trabalho, o trânsito e a pressa, manter uma alimentação saudável vira missão difícil.</p>
+  <div class="cards">
+    <div class="card"><div class="ic"><i data-lucide="clock"></i></div><h3>Falta de tempo</h3><p>Cozinhar todo dia após o expediente nem sempre é possível.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="snowflake"></i></div><h3>Congeladas decepcionam</h3><p>Marmitas congeladas perdem sabor e textura, e correm o risco de estragar no trajeto ou no trabalho.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="target"></i></div><h3>Dieta difícil de manter</h3><p>Sem tempo para os preparos, a dieta fica pelo caminho.</p></div>
+  </div>
+</div></section>
+
+<section id="fixas"><div class="wrap">
+  <h2><span class="num">2</span>Marmitas fixas</h2>
+  <p class="sub">Sem tempo para montar? Escolha uma das proporções prontas, no tamanho que você selecionar em "Sua marmita".</p>
+  <div class="cards" id="fixas-cards"></div>
+</div></section>
+
+<section id="montar"><div class="wrap">
+  <h2><span class="num">3</span>Cardápio inteligente</h2>
+  <p class="sub">Comida fresca feita na hora e 100% personalizável. Escolha o que quer e as quantidades, e acompanhe calorias e macros em tempo real.</p>
+  <div class="builder">
+    <div id="cardapio"></div>
+    <aside class="summary" aria-live="polite">
+      <h3>Sua marmita</h3>
+      <div class="prato">
+        <canvas id="prato" role="img" aria-label="Prato dividido em cinco partes: carboidrato, proteína, salada, legumes e leguminosas"></canvas>
+        <ul id="legenda"></ul>
+      </div>
+      <label for="tamanho">Tamanho:</label>
+      <select id="tamanho"></select>
+      <label for="meta">Meta do dia:</label>
+      <select id="meta">
+        <option value="600">Emagrecimento (~600 kcal)</option>
+        <option value="750" selected>Equilíbrio (~750 kcal)</option>
+        <option value="950">Ganho de massa (~950 kcal)</option>
+      </select>
+      <div><span id="kcal">0</span> kcal de <span id="kcalMeta">750</span></div>
+      <div class="bar"><i id="barra"></i></div>
+      <div id="peso" style="font-size:.85rem;margin:-6px 0 12px"></div>
+      <div class="macros">
+        <div><b id="prot">0g</b>Proteína</div>
+        <div><b id="carb">0g</b>Carbo</div>
+        <div><b id="gord">0g</b>Gordura</div>
+      </div>
+      <div class="total" id="total">R$ 0,00</div>
+      <button class="btn" id="add">Adicionar ao pedido</button>
+      <ul id="pedido"></ul>
+      <a class="btn" id="enviar" href="#" style="display:none;margin-top:10px;text-align:center">Enviar pedido pelo WhatsApp</a>
+      <p class="note">Valores nutricionais aproximados, apenas para demonstração.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="publico"><div class="wrap">
+  <div class="red-box">
+    <h2><span class="num" style="background:var(--yellow);color:var(--red)">4</span>Público-alvo: foco!</h2>
+    <ul>
+      <li><b>Trabalhadores urbanos:</b> profissionais que almoçam fora todos os dias e buscam praticidade, sabor caseiro e preços acessíveis;</li>
+      <li><b>Público fitness:</b> pessoas em reeducação alimentar, emagrecimento ou ganho de massa;</li>
+      <li><b>Adeptos de dietas restritivas:</b> clientes que seguem planos low-carb, hiperproteicos etc.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="diferenciais"><div class="wrap">
+  <h2><span class="num">5</span>Por que somos melhores que os concorrentes tradicionais?</h2>
+  <div class="cards" style="margin-top:28px">
+    <div class="card"><div class="ic"><i data-lucide="utensils"></i></div><h3>Feito na hora vs. congelados</h3><p>Mantém o frescor e os nutrientes, e evita desperdícios ou riscos de estragar no trabalho.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="bike"></i></div><h3>Conveniência completa</h3><p>Pedido online em poucos cliques e entrega pontual no horário do almoço.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="sliders-horizontal"></i></div><h3>Personalizável</h3><p>Interface digital interativa para ajustar porções conforme a meta nutricional do dia.</p></div>
+  </div>
+</div></section>
+
+<section id="planos"><div class="wrap">
+  <h2><span class="num">6</span>Planos de assinatura</h2>
+  <p class="sub">Pacotes semanais com desconto, além de vendas avulsas. Qualidade para o cliente por um preço justo e acessível.</p>
+  <div class="cards">
+    <div class="card plan" data-desc="0"><h3>Avulsa</h3><div class="plist"></div><p>Peça quando precisar.</p></div>
+    <div class="card plan best" data-desc="0.1"><h3>Semanal 5x2</h3><div class="plist"></div><p>5 marmitas por semana · 10% de desconto.</p></div>
+    <div class="card plan best" data-desc="0.15"><h3>Semanal 6x1</h3><div class="plist"></div><p>6 marmitas por semana · 15% de desconto.</p></div>
+  </div>
+</div></section>
+
+<footer id="contato">
+  <h2 style="color:var(--yellow)">Obrigada!</h2>
+  <p>Contato para dúvidas e sugestões</p>
+  <p><i data-lucide="phone"></i> +55 (00) 00000-0000 · <i data-lucide="map-pin"></i> Parnamirim, RN · <i data-lucide="mail"></i> contato@comerbem.com</p>
+  <p style="margin-top:14px;font-size:.85rem">Projeto acadêmico · Discente: Gabriela Nóbrega · Docente: Glenda Marques</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+const ITENS=[
+ {c:'Carboidrato',n:'Arroz branco',k:130,p:2.5,cb:28,g:.3},
+ {c:'Carboidrato',n:'Arroz integral',k:124,p:2.6,cb:26,g:1},
+ {c:'Carboidrato',n:'Batata-doce',k:86,p:1.6,cb:20,g:.1},
+ {c:'Proteína',n:'Frango grelhado',k:165,p:31,cb:0,g:3.6},
+ {c:'Proteína',n:'Peixe assado',k:130,p:26,cb:0,g:3},
+ {c:'Proteína',n:'Carne magra',k:200,p:30,cb:0,g:8},
+ {c:'Proteína',n:'Ovos mexidos',k:150,p:10,cb:1,g:11},
+ {c:'Acompanhamentos',n:'Legumes refogados',k:50,p:1.8,cb:9,g:1},
+ {c:'Acompanhamentos',n:'Salada verde',k:20,p:1.5,cb:3,g:.2},
+ {c:'Acompanhamentos',n:'Feijão',k:77,p:4.8,cb:14,g:.5},
+ {c:'Acompanhamentos',n:'Lentilha',k:116,p:9,cb:20,g:.4}
+];
+const PASSO=50, MAX=400; // gramas por clique e máximo por item
+const TAMANHOS={P:{nome:'Pequena',preco:12,max:400},M:{nome:'Média',preco:16,max:550},G:{nome:'Grande',preco:18,max:750}}; // max = peso total em gramas
+const qtd=ITENS.map(()=>0);
+const pedido=[];
+let presetAtivo=null;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=id=>document.getElementById(id);
+const zerar=()=>{qtd.fill(0);document.querySelectorAll('#cardapio output').forEach(o=>o.textContent='0g');};
+
+// monta o cardápio
+const cats=[...new Set(ITENS.map(i=>i.c))];
+$('cardapio').innerHTML=cats.map(c=>`<div class="cat"><h3>${c}</h3>`+
+ ITENS.map((it,i)=>it.c!==c?'':`<div class="item"><div>${it.n}<small>${it.k} kcal / 100g</small></div>
+ <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Diminuir ${it.n}">−</button><output id="q${i}">0g</output><button type="button" data-i="${i}" data-d="1" aria-label="Aumentar ${it.n}">+</button></div></div>`).join('')+`</div>`).join('');
+
+$('cardapio').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i;
+  presetAtivo=null;
+  const novo=Math.max(0,Math.min(MAX,qtd[i]+PASSO*b.dataset.d));
+  const soma=qtd.reduce((s,x)=>s+x,0)-qtd[i]+novo;
+  if(soma>TAMANHOS[$('tamanho').value].max){alert('Limite de peso desta marmita atingido. Escolha um tamanho maior ou reduza algum item.');return;}
+  qtd[i]=novo;
+  $('q'+i).textContent=qtd[i]+'g';
+  calcular();
+});
+$('tamanho').innerHTML=Object.entries(TAMANHOS).map(([k,t])=>`<option value="${k}"${k==='M'?' selected':''}>${t.nome} — ${brl(t.preco)} (até ${t.max}g)</option>`).join('');
+$('tamanho').addEventListener('change',()=>{
+  if(presetAtivo){aplicarPreset(presetAtivo);return;}
+  if(qtd.reduce((s,x)=>s+x,0)>TAMANHOS[$('tamanho').value].max)zerar();
+  calcular();
+});
+$('meta').addEventListener('change',calcular);
+
+// ---- Canvas do prato: 5 fatias proporcionais ao peso de cada grupo ----
+const GRUPOS=[{n:'Carboidrato',c:'#e9a825'},{n:'Proteína',c:'#aa1313'},{n:'Salada',c:'#4caf50'},{n:'Legumes',c:'#f57c2b'},{n:'Leguminosas',c:'#8d5a2b'}];
+const grupoDe=it=>it.c==='Carboidrato'?0:it.c==='Proteína'?1:it.n==='Salada verde'?2:it.n==='Legumes refogados'?3:4;
+const cv=$('prato'),ctx=cv.getContext('2d'),S=240,DPR=window.devicePixelRatio||1;
+cv.width=S*DPR;cv.height=S*DPR;ctx.scale(DPR,DPR);
+let alvo=[0,0,0,0,0],atual=[0,0,0,0,0],rodando=false;
+function desenhar(){
+  const c=S/2,R=c-28,tot=atual.reduce((a,b)=>a+b,0);
+  ctx.clearRect(0,0,S,S);
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+  ctx.beginPath();ctx.arc(c,c,c-8,0,Math.PI*2);ctx.fillStyle='#faf7ea';ctx.fill();ctx.restore();
+  ctx.beginPath();ctx.arc(c,c,c-20,0,Math.PI*2);ctx.strokeStyle='#e6dfc8';ctx.lineWidth=2;ctx.stroke();
+  if(tot<1){
+    ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(c,c,R,0,Math.PI*2);ctx.strokeStyle='#bbb';ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#8a8575';ctx.font='600 13px Poppins,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Monte seu prato',c,c);
+    return;
+  }
+  let ang=-Math.PI/2;
+  atual.forEach((g,i)=>{
+    if(g<=0)return;
+    const f=g/tot,fim=ang+f*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,R,ang,fim);ctx.closePath();
+    ctx.fillStyle=GRUPOS[i].c;ctx.fill();ctx.strokeStyle='#faf7ea';ctx.lineWidth=2;ctx.stroke();
+    if(f>.08){const m=(ang+fim)/2;ctx.fillStyle='#fff';ctx.font='700 12px Poppins,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(Math.round(f*100)+'%',c+Math.cos(m)*R*.62,c+Math.sin(m)*R*.62);}
+    ang=fim;
+  });
+}
+function anima(){
+  let mexeu=false;
+  for(let i=0;i<5;i++){const d=alvo[i]-atual[i];if(Math.abs(d)>.5){atual[i]+=d*.2;mexeu=true;}else atual[i]=alvo[i];}
+  desenhar();
+  if(mexeu)requestAnimationFrame(anima);else rodando=false;
+}
+function atualizarPrato(){
+  const gr=[0,0,0,0,0];
+  ITENS.forEach((it,i)=>gr[grupoDe(it)]+=qtd[i]);
+  alvo=gr;
+  if(!rodando){rodando=true;requestAnimationFrame(anima);}
+  $('legenda').innerHTML=GRUPOS.map((g,i)=>`<li><i style="background:${g.c}"></i>${g.n}: ${gr[i]}g</li>`).join('');
+}
+
+function calcular(){
+  let k=0,p=0,cb=0,g=0;
+  ITENS.forEach((it,i)=>{const f=qtd[i]/100;k+=it.k*f;p+=it.p*f;cb+=it.cb*f;g+=it.g*f;});
+  const peso=qtd.reduce((s,x)=>s+x,0), T=TAMANHOS[$('tamanho').value], total=peso>0?T.preco:0, meta=+$('meta').value;
+  $('peso').textContent='Peso: '+peso+'g de '+T.max+'g';
+  atualizarPrato();
+  $('kcal').textContent=Math.round(k);
+  $('kcalMeta').textContent=meta;
+  $('barra').style.width=Math.min(100,k/meta*100)+'%';
+  $('prot').textContent=Math.round(p)+'g';
+  $('carb').textContent=Math.round(cb)+'g';
+  $('gord').textContent=Math.round(g)+'g';
+  $('total').textContent=brl(total);
+  return {k,total};
+}
+
+$('add').addEventListener('click',()=>{
+  const r=calcular();
+  if(r.total===0){alert('Escolha pelo menos um item para montar a marmita.');return;}
+  const desc='['+TAMANHOS[$('tamanho').value].nome+'] '+ITENS.map((it,i)=>qtd[i]?`${it.n} ${qtd[i]}g`:null).filter(Boolean).join(', ');
+  pedido.push({desc,k:Math.round(r.k),total:r.total});
+  presetAtivo=null;zerar();
+  calcular();renderPedido();
+});
+
+function renderPedido(){
+  $('pedido').innerHTML=pedido.map((m,n)=>`<li>Marmita ${n+1}: ${m.desc} (${m.k} kcal) — ${brl(m.total)}</li>`).join('');
+  const soma=pedido.reduce((s,m)=>s+m.total,0);
+  const texto=`Olá! Quero fazer um pedido:\n`+pedido.map((m,n)=>`Marmita ${n+1}: ${m.desc} — ${brl(m.total)}`).join('\n')+`\nTotal: ${brl(soma)}`;
+  const a=$('enviar');
+  a.style.display=pedido.length?'block':'none';
+  // troque o número abaixo pelo WhatsApp real da marmitaria (DDI + DDD + número)
+  a.href='https://wa.me/5584900000000?text='+encodeURIComponent(texto);
+  a.target='_blank';a.rel='noopener';
+}
+document.querySelectorAll('.plan').forEach(c=>{
+  const d=+c.dataset.desc;
+  c.querySelector('.plist').innerHTML=Object.values(TAMANHOS).map(t=>`<div>${t.nome}: <span class="price">${brl(t.preco*(1-d))}</span></div>`).join('');
+});
+
+// ---- Marmitas fixas ----
+const PRESETS={
+  emagrecer:{nome:'Emagrecer',meta:600,f:{prot:1,carb:1,salada:3},desc:'Foco em saladas e legumes, com porção leve de proteína e carbo.'},
+  massa:{nome:'Ganhar massa',meta:950,f:{prot:2,carb:2,salada:1},desc:'Mais proteína e carboidrato para dar energia e construir massa.'},
+  equilibrada:{nome:'Equilibrada',meta:750,f:{prot:1,carb:3,salada:1},desc:'Base de carboidrato com proteína e salada na medida.'}
+};
+const GRUPOS_FIXA={prot:['Frango grelhado'],carb:['Arroz integral','Batata-doce'],salada:['Salada verde','Legumes refogados']};
+const NOMES_G={prot:'Proteína',carb:'Carboidrato',salada:'Saladas'};
+const CORES_G={prot:GRUPOS[1].c,carb:GRUPOS[0].c,salada:GRUPOS[2].c};
+
+$('fixas-cards').innerHTML=Object.entries(PRESETS).map(([k,p])=>
+  `<div class="card fixa"><h3>${p.nome}</h3><p>${p.desc}</p>
+  <div class="prop">${Object.keys(p.f).map(g=>`<i style="width:${p.f[g]*20}%;background:${CORES_G[g]}"></i>`).join('')}</div>
+  <ul class="leg">${Object.keys(p.f).map(g=>`<li><i style="background:${CORES_G[g]}"></i>${NOMES_G[g]}: ${p.f[g]}/5</li>`).join('')}</ul>
+  <button type="button" class="btn" data-k="${k}">Escolher</button></div>`).join('');
+
+function aplicarPreset(k){
+  const P=PRESETS[k],T=TAMANHOS[$('tamanho').value];
+  qtd.fill(0);
+  Object.entries(GRUPOS_FIXA).forEach(([g,nomes])=>{
+    const gr=Math.min(MAX,Math.floor(T.max*P.f[g]/5/nomes.length/5)*5);
+    nomes.forEach(n=>{qtd[ITENS.findIndex(i=>i.n===n)]=gr;});
+  });
+  ITENS.forEach((_,i)=>$('q'+i).textContent=qtd[i]+'g');
+  $('meta').value=P.meta;
+  presetAtivo=k;
+  calcular();
+}
+$('fixas-cards').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  aplicarPreset(b.dataset.k);
+  $('montar').scrollIntoView({behavior:'smooth'});
+});
+
+// ---- Tema claro/escuro ----
+const btnTema=$('tema');
+function aplicarTema(t){
+  document.documentElement.dataset.theme=t;
+  btnTema.innerHTML='<i data-lucide="'+(t==='dark'?'sun':'moon')+'"></i>';
+  btnTema.setAttribute('aria-label',t==='dark'?'Ativar modo claro':'Ativar modo escuro');
+  if(window.lucide)lucide.createIcons();
+}
+let temaSalvo='light';
+try{temaSalvo=localStorage.getItem('tema')||'light'}catch(e){}
+aplicarTema(temaSalvo);
+btnTema.addEventListener('click',()=>{
+  const novo=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  aplicarTema(novo);
+  try{localStorage.setItem('tema',novo)}catch(e){}
+});
+
+calcular();
+if(window.lucide)lucide.createIcons();
+</script>
+</body>
+</html>
